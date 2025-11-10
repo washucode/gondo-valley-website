@@ -101,7 +101,7 @@ export default function Navigation() {
           }`}
         >
           <div 
-            className={`py-4 border-t ${
+            className={`py-6 px-4 border-t ${
               !isScrolled 
                 ? "bg-white/95 backdrop-blur-md border-white/30" 
                 : ""
@@ -125,7 +125,7 @@ export default function Navigation() {
               ))}
               <Button 
                 variant="default" 
-                className="w-full transition-all duration-200" 
+                className="transition-all duration-200 mt-2" 
                 style={{
                   animation: isMobileMenuOpen ? `slideIn 0.3s ease-out ${navItems.length * 0.05}s both` : 'none'
                 }}
