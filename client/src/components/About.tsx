@@ -1,0 +1,59 @@
+import { Card } from "@/components/ui/card";
+import { MapPin, Waves, TreeDeciduous } from "lucide-react";
+
+export default function About() {
+  return (
+    <section id="about" className="py-24 bg-muted/30" data-testid="section-about">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-about-title">
+            Welcome to Gondo Valley
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-about-subtitle">
+            A place where nature's beauty meets agricultural excellence
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+          <div className="space-y-6">
+            <p className="text-lg leading-relaxed" data-testid="text-about-description">
+              Nestled in the heart of Muranga, Kenya, Gondo Valley is more than just a farm - it's a testament to the harmony between sustainable agriculture and nature's pristine beauty. Our valley is a lush, green paradise where the land is divided by a gentle river flowing through its lowest point, creating two distinct yet equally fertile farming zones.
+            </p>
+            
+            <p className="text-lg leading-relaxed" data-testid="text-about-heritage">
+              The valley's rich African heritage is preserved through our commitment to maintaining indigenous trees alongside our fruit orchards. This unique landscape provides the perfect microclimate for growing premium organic fruits that carry the authentic taste of Kenya.
+            </p>
+
+            <div className="grid sm:grid-cols-3 gap-4 pt-6">
+              <Card className="p-6 text-center hover-elevate" data-testid="card-location">
+                <MapPin className="h-8 w-8 mx-auto mb-3 text-primary" />
+                <h3 className="font-semibold mb-1">Location</h3>
+                <p className="text-sm text-muted-foreground">Muranga, Kenya</p>
+              </Card>
+              
+              <Card className="p-6 text-center hover-elevate" data-testid="card-river">
+                <Waves className="h-8 w-8 mx-auto mb-3 text-primary" />
+                <h3 className="font-semibold mb-1">Natural River</h3>
+                <p className="text-sm text-muted-foreground">Fresh Water Source</p>
+              </Card>
+              
+              <Card className="p-6 text-center hover-elevate" data-testid="card-trees">
+                <TreeDeciduous className="h-8 w-8 mx-auto mb-3 text-primary" />
+                <h3 className="font-semibold mb-1">Indigenous Trees</h3>
+                <p className="text-sm text-muted-foreground">Preserved Heritage</p>
+              </Card>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="aspect-[4/3] bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg flex items-center justify-center" data-testid="img-valley-placeholder">
+              <p className="text-muted-foreground text-center px-6">
+                [Image: Aerial view of Gondo Valley showing the river and lush farmland]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

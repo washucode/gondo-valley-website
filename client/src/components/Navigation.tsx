@@ -1,0 +1,109 @@
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import logoImage from "@assets/gondo Valley_1762777848274.png";
+
+export default function Navigation() {
+  const [location] = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navItems = [
+    { href: "/", label: "Home" },
+    { href: "#products", label: "Products" },
+    { href: "#about", label: "About" },
+    { href: "#sustainability", label: "Sustainability" },
+    { href: "#visionary", label: "Visionary" },
+    { href: "#contact", label: "Contact" },
+  ];
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        setIsMobileMenuOpen(false);
+      }
+    }
+  };
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? "bg-background/95 backdrop-blur-md border-b" : "bg-transparent"
+      }`}
+      data-testid="navigation"
+    >
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          <Link href="/" data-testid="link-home">
+            <a className="flex items-center gap-3 hover-elevate active-elevate-2 rounded-md px-2 py-1">
+              <img src={logoImage} alt="Gondo Valley Fruits Ltd" className="h-12 w-12" />
+              <span className="font-bold text-lg hidden sm:block">Gondo Valley</span>
+            </a>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-6">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => scrollToSection(e, item.href)}
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  location === item.href ? "text-primary" : "text-foreground"
+                }`}
+                data-testid={`link-${item.label.toLowerCase()}`}
+              >
+                {item.label}
+              </a>
+            ))}
+            <Button variant="default" data-testid="button-get-quote">
+              Get a Quote
+            </Button>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            data-testid="button-mobile-menu"
+          >
+            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
+
+        {isMobileMenuOpen && (
+          <div className="md:hidden py-4 border-t" data-testid="mobile-menu">
+            <div className="flex flex-col gap-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => scrollToSection(e, item.href)}
+                  className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                  data-testid={`link-mobile-${item.label.toLowerCase()}`}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <Button variant="default" className="w-full" data-testid="button-mobile-quote">
+                Get a Quote
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
