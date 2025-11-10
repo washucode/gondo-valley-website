@@ -6,7 +6,6 @@ import passionImage from "@assets/generated_images/Organic_passion_fruits_produc
 import appleImage from "@assets/generated_images/Organic_apples_product_shot_a8e8b8c7.png";
 import bananaImage from "@assets/generated_images/Organic_bananas_product_shot_171d2f04.png";
 import greenOnionImage from "@assets/generated_images/Organic_green_onions_product_c3b0497a.png";
-import broccoliImage from "@assets/generated_images/Organic_broccoli_product_shot_192c4b74.png";
 
 const products = [
   {
@@ -14,6 +13,7 @@ const products = [
     image: passionImage,
     description: "Our flagship product - vibrant, aromatic passion fruits bursting with tropical flavor and exceptional nutritional value. Grown in the perfect climate of Gondo Valley's hilly terrain, these premium passion fruits are renowned for their intense flavor, high juice content, and rich vitamin profile. Harvested at peak ripeness for export markets worldwide.",
     features: ["Export Grade A", "High Juice Content", "Rich Vitamin C", "Sweet & Tangy", "Year-Round Availability"],
+    highlight: true,
   },
   {
     name: "Hass Avocados",
@@ -34,16 +34,10 @@ const products = [
     features: ["Rich Flavor", "Perfect Ripeness", "Nutrient Dense"],
   },
   {
-    name: "Green Onions",
+    name: "Fresh Vegetables",
     image: greenOnionImage,
-    description: "Fresh, crisp green onions (scallions) with vibrant color and mild flavor, perfect for culinary use",
-    features: ["Farm Fresh", "Crisp & Tender", "Rich in Vitamins"],
-  },
-  {
-    name: "Organic Broccoli",
-    image: broccoliImage,
-    description: "Premium broccoli heads with tight, dark green florets grown in nutrient-rich soil",
-    features: ["Dense Florets", "High Nutrition", "Peak Freshness"],
+    description: "A diverse selection of premium organic vegetables grown in our fertile valley soil. Our vegetable range includes carrots, broccoli, green onions (scallions), leafy greens, and sweet potatoes - all cultivated using sustainable farming practices.",
+    features: ["Carrots", "Broccoli", "Green Onions", "Leafy Greens", "Sweet Potatoes"],
   },
 ];
 
@@ -67,10 +61,14 @@ export default function Products() {
           {products.map((product, index) => (
             <Card
               key={product.name}
-              className="overflow-hidden hover-elevate active-elevate-2 transition-all cursor-pointer"
+              className={`overflow-hidden hover-elevate active-elevate-2 transition-all cursor-pointer ${
+                product.highlight ? "ring-2 ring-primary shadow-xl" : ""
+              }`}
               data-testid={`card-product-${index}`}
             >
-              <div className="aspect-[4/3] overflow-hidden bg-muted">
+              <div className={`aspect-[4/3] overflow-hidden ${
+                product.highlight ? "bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10" : "bg-muted"
+              }`}>
                 <img
                   src={product.image}
                   alt={product.name}
@@ -78,10 +76,19 @@ export default function Products() {
                   data-testid={`img-product-${index}`}
                 />
               </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-2" data-testid={`text-product-name-${index}`}>
-                  {product.name}
-                </h3>
+              <CardContent className={`p-6 ${
+                product.highlight ? "bg-gradient-to-b from-primary/5 to-transparent" : ""
+              }`}>
+                <div className="flex items-center gap-2 mb-2">
+                  <h3 className="text-xl font-bold" data-testid={`text-product-name-${index}`}>
+                    {product.name}
+                  </h3>
+                  {product.highlight && (
+                    <Badge variant="default" className="text-xs">
+                      In Harvest
+                    </Badge>
+                  )}
+                </div>
                 <p className="text-muted-foreground mb-4 text-sm" data-testid={`text-product-description-${index}`}>
                   {product.description}
                 </p>
