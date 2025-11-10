@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Quote } from "lucide-react";
-import visionaryImage from "@assets/generated_images/Daniel_Muraya_portrait_placeholder_e2a05f65.png";
+import visionaryImage1 from "@assets/21670c4a-23dd-4f54-bcca-6a46c9533c7b_1762779614386.jpg";
+import visionaryImage2 from "@assets/038ef562-0597-4bf4-a2c7-074bde5c5b42_1762779630835.jpg";
 
 export default function Visionary() {
   return (
@@ -9,13 +10,15 @@ export default function Visionary() {
         <div className="max-w-6xl mx-auto">
           <Card className="overflow-hidden">
             <div className="grid md:grid-cols-2 gap-0">
-              <div className="aspect-[3/4] md:aspect-auto overflow-hidden bg-muted">
-                <img
-                  src={visionaryImage}
-                  alt="Daniel Muraya"
-                  className="w-full h-full object-cover"
-                  data-testid="img-visionary"
-                />
+              <div className="md:aspect-auto overflow-hidden bg-muted">
+                <div className="grid grid-cols-1 h-full">
+                  <img
+                    src={visionaryImage1}
+                    alt="Daniel Muraya inspecting passion fruit trees"
+                    className="w-full h-full object-cover"
+                    data-testid="img-visionary-1"
+                  />
+                </div>
               </div>
               
               <div className="p-12 flex flex-col justify-center">
