@@ -101,7 +101,7 @@ export default function Navigation() {
           }`}
         >
           <div 
-            className={`py-6 px-4 border-t ${
+            className={`py-6 px-4 border-t rounded-b-lg ${
               !isScrolled 
                 ? "bg-white/95 backdrop-blur-md border-white/30" 
                 : ""
