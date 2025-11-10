@@ -32,7 +32,7 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-wrap gap-4 justify-center mb-12">
-          <Badge variant="outline" className="bg-white/10 backdrop-blur-md border-white/20 text-white px-6 py-2 text-base" data-testid="badge-certified">
+          <Badge variant="outline" className="bg-primary/20 backdrop-blur-md border-primary/30 text-white px-6 py-2 text-base shadow-lg" data-testid="badge-certified">
             <Award className="h-4 w-4 mr-2" />
             Certified Organic
           </Badge>
