@@ -5,7 +5,7 @@ import avocadoImage from "@assets/generated_images/Organic_avocados_product_shot
 import passionImage from "@assets/generated_images/Organic_passion_fruits_product_0b63dda8.png";
 import appleImage from "@assets/generated_images/Organic_apples_product_shot_a8e8b8c7.png";
 import bananaImage from "@assets/generated_images/Organic_bananas_product_shot_171d2f04.png";
-import greenOnionImage from "@assets/generated_images/Organic_green_onions_product_c3b0497a.png";
+import broccoliImage from "@assets/generated_images/Organic_broccoli_product_shot_192c4b74.png";
 
 const products = [
   {
@@ -35,7 +35,7 @@ const products = [
   },
   {
     name: "Fresh Vegetables",
-    image: greenOnionImage,
+    image: broccoliImage,
     description: "A diverse selection of premium organic vegetables grown in our fertile valley soil. Our vegetable range includes carrots, broccoli, green onions (scallions), leafy greens, and sweet potatoes - all cultivated using sustainable farming practices.",
     features: ["Carrots", "Broccoli", "Green Onions", "Leafy Greens", "Sweet Potatoes"],
   },
