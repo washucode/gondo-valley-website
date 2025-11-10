@@ -114,7 +114,11 @@ export default function Navigation() {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="text-sm font-medium text-foreground hover:text-primary transition-all duration-200 hover:translate-x-1"
+                  className={`text-sm font-medium transition-all duration-200 hover:translate-x-1 ${
+                    !isScrolled 
+                      ? "text-white hover:text-white/80" 
+                      : "text-foreground hover:text-primary"
+                  }`}
                   style={{
                     animation: isMobileMenuOpen ? `slideIn 0.3s ease-out ${index * 0.05}s both` : 'none'
                   }}
