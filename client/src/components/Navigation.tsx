@@ -46,13 +46,15 @@ export default function Navigation() {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" data-testid="link-home">
-            <a className={`flex items-center gap-3 hover-elevate active-elevate-2 rounded-md px-2 py-1 ${
+          <Link 
+            href="/" 
+            data-testid="link-home"
+            className={`flex items-center gap-3 hover-elevate active-elevate-2 rounded-md px-2 py-1 ${
               !isScrolled ? "text-white" : ""
-            }`}>
-              <img src={logoImage} alt="Gondo Valley Fruits Ltd" className="h-12 w-12" />
-              <span className="font-bold text-lg hidden sm:block">Gondo Valley</span>
-            </a>
+            }`}
+          >
+            <img src={logoImage} alt="Gondo Valley Fruits Ltd" className="h-12 w-12" />
+            <span className="font-bold text-lg hidden sm:block">Gondo Valley</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6">
