@@ -133,7 +133,7 @@ export default function Footer() {
                 <Linkedin className="h-5 w-5" />
               </a>
               <a
-                href="mailto:info@gondovalley.co.ke"
+                href="mailto:info@gondovalley.org"
                 className="h-10 w-10 rounded-md bg-muted flex items-center justify-center hover-elevate active-elevate-2 transition-colors"
                 data-testid="link-email"
                 aria-label="Email"
@@ -142,7 +142,7 @@ export default function Footer() {
               </a>
             </div>
             <p className="text-sm text-muted-foreground">
-              info@gondovalley.co.ke
+              info@gondovalley.org
             </p>
           </div>
         </div>

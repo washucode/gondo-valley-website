@@ -28,7 +28,7 @@ export default function Hero() {
         </h1>
         
         <p className="text-xl md:text-2xl mb-8 text-white/90 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
-          Experience the authentic taste of Gondo Valley - where lush landscapes meet sustainable farming excellence
+          Home of premium passion fruits - where lush hilly landscapes meet sustainable farming excellence in the heart of Kenya
         </p>
 
         <div className="flex flex-wrap gap-4 justify-center mb-12">

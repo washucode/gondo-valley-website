@@ -146,7 +146,7 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold mb-1">Email</h3>
                       <p className="text-muted-foreground" data-testid="text-email">
-                        info@gondovalley.co.ke
+                        info@gondovalley.org
                       </p>
                     </div>
                   </div>

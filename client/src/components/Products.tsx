@@ -10,16 +10,16 @@ import broccoliImage from "@assets/generated_images/Organic_broccoli_product_sho
 
 const products = [
   {
-    name: "Hass Avocados",
-    image: avocadoImage,
-    description: "Our flagship product - premium Hass avocados renowned for their buttery texture, rich flavor, and exceptional nutritional value. Grown in the perfect climate of Gondo Valley, these export-grade avocados are hand-picked at optimal ripeness and carefully packed to meet international standards.",
-    features: ["Export Grade A", "Year-Round Availability", "Hand-Picked & Sorted", "Perfect Oil Content", "Certified Organic"],
-  },
-  {
     name: "Passion Fruits",
     image: passionImage,
-    description: "Vibrant, aromatic passion fruits bursting with tropical flavor and packed with vitamins",
-    features: ["Sweet & Tangy", "High Vitamin C", "Peak Ripeness"],
+    description: "Our flagship product - vibrant, aromatic passion fruits bursting with tropical flavor and exceptional nutritional value. Grown in the perfect climate of Gondo Valley's hilly terrain, these premium passion fruits are renowned for their intense flavor, high juice content, and rich vitamin profile. Harvested at peak ripeness for export markets worldwide.",
+    features: ["Export Grade A", "High Juice Content", "Rich Vitamin C", "Sweet & Tangy", "Year-Round Availability"],
+  },
+  {
+    name: "Hass Avocados",
+    image: avocadoImage,
+    description: "Premium Hass avocados with buttery texture and rich flavor. We've begun cultivating avocados in Gondo Valley and are scaling up production to meet export standards.",
+    features: ["Growing Operation", "Organic Cultivation", "Hand-Picked", "Quality Focus"],
   },
   {
     name: "Organic Apples",
