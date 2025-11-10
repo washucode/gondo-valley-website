@@ -37,6 +37,14 @@ export default function Navigation() {
     }
   };
 
+  const handleGetQuote = () => {
+    const contactSection = document.querySelector("#contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+      setIsMobileMenuOpen(false);
+    }
+  };
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -75,7 +83,7 @@ export default function Navigation() {
                 {item.label}
               </a>
             ))}
-            <Button variant="default" data-testid="button-get-quote">
+            <Button variant="default" onClick={handleGetQuote} data-testid="button-get-quote">
               Get a Quote
             </Button>
           </div>
@@ -129,7 +137,8 @@ export default function Navigation() {
               ))}
               <Button 
                 variant="default" 
-                className="transition-all duration-200 mt-2" 
+                className="transition-all duration-200 mt-2"
+                onClick={handleGetQuote}
                 style={{
                   animation: isMobileMenuOpen ? `slideIn 0.3s ease-out ${navItems.length * 0.05}s both` : 'none'
                 }}
