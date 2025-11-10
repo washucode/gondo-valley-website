@@ -95,9 +95,13 @@ export default function Navigation() {
           </Button>
         </div>
 
-        {isMobileMenuOpen && (
+        <div 
+          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+            isMobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
           <div 
-            className={`md:hidden py-4 border-t ${
+            className={`py-4 border-t ${
               !isScrolled 
                 ? "bg-white/95 backdrop-blur-md border-white/30" 
                 : ""
@@ -105,23 +109,33 @@ export default function Navigation() {
             data-testid="mobile-menu"
           >
             <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
+              {navItems.map((item, index) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                  className="text-sm font-medium text-foreground hover:text-primary transition-all duration-200 hover:translate-x-1"
+                  style={{
+                    animation: isMobileMenuOpen ? `slideIn 0.3s ease-out ${index * 0.05}s both` : 'none'
+                  }}
                   data-testid={`link-mobile-${item.label.toLowerCase()}`}
                 >
                   {item.label}
                 </a>
               ))}
-              <Button variant="default" className="w-full" data-testid="button-mobile-quote">
+              <Button 
+                variant="default" 
+                className="w-full transition-all duration-200" 
+                style={{
+                  animation: isMobileMenuOpen ? `slideIn 0.3s ease-out ${navItems.length * 0.05}s both` : 'none'
+                }}
+                data-testid="button-mobile-quote"
+              >
                 Get a Quote
               </Button>
             </div>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
