@@ -83,7 +83,11 @@ export default function Navigation() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className={`md:hidden ${
+              !isScrolled 
+                ? "bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30" 
+                : ""
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
@@ -92,7 +96,14 @@ export default function Navigation() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t" data-testid="mobile-menu">
+          <div 
+            className={`md:hidden py-4 border-t ${
+              !isScrolled 
+                ? "bg-white/95 backdrop-blur-md border-white/30" 
+                : ""
+            }`} 
+            data-testid="mobile-menu"
+          >
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <a
