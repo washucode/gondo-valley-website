@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Leaf, Award, Globe } from "lucide-react";
-import heroImage from "@assets/generated_images/Gondo_Valley_landscape_hero_fa4705a7.png";
+import heroImage from "@assets/b61686dc-fd45-4dc9-a5f4-e7fddcba13a1_1762779743227.jpg";
 import logoImage from "@assets/gondo Valley_1762777848274.png";
 
 export default function Hero() {

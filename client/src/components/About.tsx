@@ -1,5 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { MapPin, Waves, TreeDeciduous } from "lucide-react";
+import valleyImage from "@assets/fca2c993-60ff-48b0-a779-ffbe101ea64a_1762779743227.jpg";
+import treesImage from "@assets/3bfd9c13-2626-4ef4-ab99-e81afb88481a_1762779743227.jpg";
 
 export default function About() {
   return (
@@ -17,7 +19,7 @@ export default function About() {
         <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
           <div className="space-y-6">
             <p className="text-lg leading-relaxed" data-testid="text-about-description">
-              Nestled in the heart of Muranga, Kenya, Gondo Valley is more than just a farm - it's a testament to the harmony between sustainable agriculture and nature's pristine beauty. Our valley is a lush, green paradise where the land is divided by a gentle river flowing through its lowest point, creating two distinct yet equally fertile farming zones.
+              Nestled in the heart of Muranga, Kenya, Gondo Valley is more than just a farm - it's a testament to the harmony between sustainable agriculture and nature's pristine beauty. Our valley is a lush, green paradise set among rolling hills, where the land is divided by a gentle river flowing through its lowest point, creating two distinct yet equally fertile farming zones across the hilly terrain.
             </p>
             
             <p className="text-lg leading-relaxed" data-testid="text-about-heritage">
@@ -45,11 +47,20 @@ export default function About() {
             </div>
           </div>
 
-          <div className="relative">
-            <div className="aspect-[4/3] bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg flex items-center justify-center" data-testid="img-valley-placeholder">
-              <p className="text-muted-foreground text-center px-6">
-                [Image: Aerial view of Gondo Valley showing the river and lush farmland]
-              </p>
+          <div className="space-y-4">
+            <div className="aspect-[4/3] overflow-hidden rounded-lg" data-testid="img-valley-landscape">
+              <img 
+                src={valleyImage} 
+                alt="Gondo Valley's lush hilly landscape with indigenous trees" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="aspect-[4/3] overflow-hidden rounded-lg" data-testid="img-indigenous-trees">
+              <img 
+                src={treesImage} 
+                alt="Indigenous trees preserved in Gondo Valley" 
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
