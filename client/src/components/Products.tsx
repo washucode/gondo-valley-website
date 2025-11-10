@@ -5,31 +5,45 @@ import avocadoImage from "@assets/generated_images/Organic_avocados_product_shot
 import passionImage from "@assets/generated_images/Organic_passion_fruits_product_0b63dda8.png";
 import appleImage from "@assets/generated_images/Organic_apples_product_shot_a8e8b8c7.png";
 import bananaImage from "@assets/generated_images/Organic_bananas_product_shot_171d2f04.png";
+import greenOnionImage from "@assets/generated_images/Organic_green_onions_product_c3b0497a.png";
+import broccoliImage from "@assets/generated_images/Organic_broccoli_product_shot_192c4b74.png";
 
 const products = [
   {
-    name: "Organic Avocados",
+    name: "Hass Avocados",
     image: avocadoImage,
-    description: "Premium Hass and Fuerte varieties, rich in nutrients and naturally creamy",
-    features: ["Export Grade", "Year-Round", "Hand-Picked"],
+    description: "Our flagship product - premium Hass avocados renowned for their buttery texture, rich flavor, and exceptional nutritional value. Grown in the perfect climate of Gondo Valley, these export-grade avocados are hand-picked at optimal ripeness and carefully packed to meet international standards.",
+    features: ["Export Grade A", "Year-Round Availability", "Hand-Picked & Sorted", "Perfect Oil Content", "Certified Organic"],
   },
   {
     name: "Passion Fruits",
     image: passionImage,
-    description: "Vibrant, aromatic passion fruits bursting with tropical flavor",
+    description: "Vibrant, aromatic passion fruits bursting with tropical flavor and packed with vitamins",
     features: ["Sweet & Tangy", "High Vitamin C", "Peak Ripeness"],
   },
   {
     name: "Organic Apples",
     image: appleImage,
-    description: "Crisp, juicy apples grown in ideal highland conditions",
+    description: "Crisp, juicy apples grown in ideal highland conditions of the valley",
     features: ["Crisp Texture", "Natural Sweetness", "Chemical-Free"],
   },
   {
     name: "Organic Bananas",
     image: bananaImage,
-    description: "Naturally sweet bananas from sustainable plantations",
+    description: "Naturally sweet bananas from sustainable plantations in the lush valley",
     features: ["Rich Flavor", "Perfect Ripeness", "Nutrient Dense"],
+  },
+  {
+    name: "Green Onions",
+    image: greenOnionImage,
+    description: "Fresh, crisp green onions (scallions) with vibrant color and mild flavor, perfect for culinary use",
+    features: ["Farm Fresh", "Crisp & Tender", "Rich in Vitamins"],
+  },
+  {
+    name: "Organic Broccoli",
+    image: broccoliImage,
+    description: "Premium broccoli heads with tight, dark green florets grown in nutrient-rich soil",
+    features: ["Dense Florets", "High Nutrition", "Peak Freshness"],
   },
 ];
 
@@ -42,14 +56,14 @@ export default function Products() {
             Our Products
           </Badge>
           <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-products-title">
-            Premium Organic Fruits
+            Premium Organic Fruits & Vegetables
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-products-subtitle">
-            Sustainably grown, carefully harvested, and export-ready for global markets
+            From our flagship Hass avocados to fresh vegetables - sustainably grown, carefully harvested, and export-ready for global markets
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {products.map((product, index) => (
             <Card
               key={product.name}
